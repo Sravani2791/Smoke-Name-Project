@@ -1,0 +1,92 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+}
+
+/* Fullscreen section */
+section{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* Smoke video */
+video{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    /* Smoke blends with text */
+    opacity:0.8;
+}
+
+/* Name styling */
+h1{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+
+    display:flex;
+
+    font-size:8rem;
+    font-family:'Cinzel', serif;
+
+    color:white;
+
+    letter-spacing:12px;
+
+    /* Important */
+    mix-blend-mode:screen;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,0.8),
+        0 0 20px rgba(255,255,255,0.6),
+        0 0 40px rgba(255,255,255,0.4);
+}
+
+/* Letter animation */
+h1 span{
+    display:inline-block;
+    animation:smoke 3s ease-in-out infinite;
+}
+
+/* Delay each letter */
+h1 span:nth-child(1){ animation-delay:0s; }
+h1 span:nth-child(2){ animation-delay:0.3s; }
+h1 span:nth-child(3){ animation-delay:0.6s; }
+h1 span:nth-child(4){ animation-delay:0.9s; }
+h1 span:nth-child(5){ animation-delay:1.2s; }
+h1 span:nth-child(6){ animation-delay:1.5s; }
+h1 span:nth-child(7){ animation-delay:1.8s; }
+
+@keyframes smoke{
+
+    0%{
+        opacity:0;
+        filter:blur(15px);
+        transform:translateY(20px) scale(1.2);
+    }
+
+    50%{
+        opacity:1;
+        filter:blur(0px);
+        transform:translateY(0px) scale(1);
+    }
+
+    100%{
+        opacity:0.7;
+        filter:blur(8px);
+        transform:translateY(-20px) scale(1.1);
+    }
+}
